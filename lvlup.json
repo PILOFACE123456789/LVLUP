@@ -1,0 +1,116 @@
+{
+  "dns": {
+    "queryStrategy": "UseIPv4"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "accounts": [
+          {
+            "pass": "25W4EYcahox3",
+            "user": "happ-socks"
+          }
+        ],
+        "auth": "password",
+        "udp": true
+      },
+      "sniffing": {
+        "destOverride": [
+          "quic",
+          "tls",
+          "http"
+        ],
+        "domainsExcluded": [],
+        "enabled": true,
+        "metadataOnly": false,
+        "routeOnly": true
+      },
+      "tag": "socks-in"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10820,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "destOverride": [
+          "quic",
+          "tls",
+          "http"
+        ],
+        "domainsExcluded": [],
+        "enabled": true,
+        "metadataOnly": false,
+        "routeOnly": true
+      },
+      "tag": "socks-direct"
+    }
+  ],
+  "log": {
+    "loglevel": "Warning"
+  },
+  "outbounds": [
+    {
+      "protocol": "socks",
+      "settings": {
+        "servers": [
+          {
+            "address": "84.46.255.192",
+            "port": 3000,
+            "users": [
+              {
+                "level": 0,
+                "pass": "1",
+                "user": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "isCustomFinalmask": false,
+        "network": "tcp",
+        "security": "none"
+      },
+      "tag": "proxy"
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
+  ],
+  "policy": {
+    "levels": {
+      "8": {
+        "bufferSize": 3,
+        "connIdle": 300,
+        "downlinkOnly": 4,
+        "handshake": 3,
+        "uplinkOnly": 2
+      }
+    },
+    "system": {}
+  },
+  "remarks": "Lvl up",
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "inboundTag": [
+          "socks-direct"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
